@@ -1,0 +1,10 @@
+package com.studentreport.repo;
+
+import com.studentreport.model.Attendance;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
+    // Fetch attendance records by Student ID
+    List<Attendance> findByStudentId(Long studentId);
+}

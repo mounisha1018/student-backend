@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS students (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(200),
+  roll_no VARCHAR(50),
+  class_name VARCHAR(80)
+);
+
+CREATE TABLE IF NOT EXISTS reports (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  student_id BIGINT,
+  term VARCHAR(100),
+  grades_json JSON,
+  remarks TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS attendance (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  student_id BIGINT,
+  date DATE,
+  status ENUM('present','absent') DEFAULT 'present',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
